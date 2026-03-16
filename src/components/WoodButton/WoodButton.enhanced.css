@@ -1,0 +1,318 @@
+/**
+ * WoodButton Enhanced Styles
+ *
+ * Advanced CSS styles for WoodButton component with:
+ * - Perforated patterns
+ * - Embossed/engraved text effects
+ * - Inverted color scheme
+ * - Decorative screws
+ * - 3D depth effects
+ */
+
+/* ==========================================================================
+   PERFORATED PATTERN EFFECTS
+   ========================================================================== */
+
+/* Dots pattern */
+.wood-button--perforated.wood-button--perforation-dots::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background-image: radial-gradient(
+    circle,
+    transparent 2px,
+    var(--wood-color-medium, #6b4423) 2px,
+    var(--wood-color-medium, #6b4423) 3px,
+    transparent 3px
+  );
+  background-size: 8px 8px;
+  background-position: 0 0;
+  pointer-events: none;
+  opacity: 0.4;
+  border-radius: calc((var(--button-height, 48px) - 16px) / 2);
+}
+
+/* Lines pattern */
+.wood-button--perforated.wood-button--perforation-lines::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.3) 4px,
+    rgba(0, 0, 0, 0.3) 5px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+  border-radius: calc((var(--button-height, 48px) - 16px) / 2);
+}
+
+/* Grid pattern */
+.wood-button--perforated.wood-button--perforation-grid::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 6px,
+      rgba(0, 0, 0, 0.25) 6px,
+      rgba(0, 0, 0, 0.25) 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 6px,
+      rgba(0, 0, 0, 0.25) 6px,
+      rgba(0, 0, 0, 0.25) 7px
+    );
+  background-blend-mode: multiply;
+  pointer-events: none;
+  opacity: 0.35;
+  border-radius: calc((var(--button-height, 48px) - 16px) / 2);
+}
+
+/* Diamond pattern */
+.wood-button--perforated.wood-button--perforation-diamond::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.25) 5px,
+      rgba(0, 0, 0, 0.25) 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.25) 5px,
+      rgba(0, 0, 0, 0.25) 6px
+    );
+  background-blend-mode: multiply;
+  pointer-events: none;
+  opacity: 0.35;
+  border-radius: calc((var(--button-height, 48px) - 16px) / 2);
+}
+
+/* High density perforation */
+.wood-button--perforated[style*="--perforation-density: 0.5"]::before,
+.wood-button--perforated[style*="--perforation-density: 0.6"]::before,
+.wood-button--perforated[style*="--perforation-density: 0.7"]::before {
+  opacity: 0.5;
+}
+
+.wood-button--perforated[style*="--perforation-density: 0.8"]::before,
+.wood-button--perforated[style*="--perforation-density: 0.9"]::before,
+.wood-button--perforated[style*="--perforation-density: 1"]::before {
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   TEXT EFFECTS - EMBOSS/ENGRAVE
+   ========================================================================== */
+
+/* Embossed text - raised effect */
+.wood-button--text-embossed .wood-button__content,
+.wood-button--text-embossed .wood-button__content > * {
+  text-shadow: 
+    1px 1px 0 rgba(255, 255, 255, 0.3),
+    -1px -1px 0 rgba(0, 0, 0, 0.5),
+    2px 2px 2px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.1);
+}
+
+/* Engraved text - carved in effect */
+.wood-button--text-engraved .wood-button__content,
+.wood-button--text-engraved .wood-button__content > * {
+  text-shadow: 
+    1px 1px 0 rgba(255, 255, 255, 0.2),
+    -1px -1px 0 rgba(0, 0, 0, 0.8),
+    inset 1px 1px 2px rgba(0, 0, 0, 0.5);
+  filter: brightness(0.9);
+}
+
+/* Carved text - deep engraving */
+.wood-button--text-carved .wood-button__content,
+.wood-button--text-carved .wood-button__content > * {
+  text-shadow: 
+    2px 2px 0 rgba(255, 255, 255, 0.15),
+    -2px -2px 0 rgba(0, 0, 0, 0.9),
+    3px 3px 4px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   INVERTED COLOR SCHEME
+   ========================================================================== */
+
+.wood-button--inverted {
+  filter: invert(0.85) hue-rotate(180deg) saturate(1.2);
+}
+
+.wood-button--inverted:hover {
+  filter: invert(0.9) hue-rotate(180deg) saturate(1.3);
+}
+
+.wood-button--inverted:active {
+  filter: invert(0.75) hue-rotate(180deg) saturate(1.1);
+}
+
+/* ==========================================================================
+   DECORATIVE SCREWS
+   ========================================================================== */
+
+.wood-button__screws {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.wood-button__screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+
+.wood-button__screw-head {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a08060 0%, #6b4423 50%, #3d2817 100%);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.wood-button__screw-head::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.wood-button__screw-head::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Screw positions */
+.wood-button--screw-tl .wood-button__screws { top: 6px; left: 6px; }
+.wood-button--screw-tr .wood-button__screws { top: 6px; right: 6px; }
+.wood-button--screw-bl .wood-button__screws { bottom: 6px; left: 6px; }
+.wood-button--screw-br .wood-button__screws { bottom: 6px; right: 6px; }
+
+/* ==========================================================================
+   3D DEPTH EFFECT
+   ========================================================================== */
+
+.wood-button--with-depth {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    0 3px 6px rgba(0, 0, 0, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  transform: translateZ(0);
+}
+
+.wood-button--with-depth:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.wood-button--with-depth:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   COMBINED EFFECTS
+   ========================================================================== */
+
+/* Perforated + Inverted */
+.wood-button--perforated.wood-button--inverted::before {
+  filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* Embossed + Depth */
+.wood-button--text-embossed.wood-button--with-depth .wood-button__content {
+  text-shadow: 
+    2px 2px 0 rgba(255, 255, 255, 0.4),
+    -2px -2px 0 rgba(0, 0, 0, 0.6),
+    3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* All effects combined */
+.wood-button--perforated.wood-button--with-depth.wood-button--text-carved {
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .wood-button--perforated::before {
+    inset: 6px;
+    background-size: 6px 6px;
+  }
+  
+  .wood-button__screw {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+/* Reduced motion for perforation animation */
+@media (prefers-reduced-motion: reduce) {
+  .wood-button--perforated::before {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .wood-button--inverted {
+    filter: contrast(1.2);
+  }
+  
+  .wood-button--text-embossed .wood-button__content,
+  .wood-button--text-engraved .wood-button__content,
+  .wood-button--text-carved .wood-button__content {
+    text-shadow: none;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,736 @@
+/**
+ * WoodSpeciesShowcase Component Styles
+ *
+ * Comprehensive CSS styles for the WoodSpeciesShowcase component.
+ * Supports grid and list layouts, comparison mode, color swatches,
+ * technical details view, and responsive design.
+ *
+ * @version 1.0.0
+ * @author Vanguard UI Kit Team
+ */
+
+/* ==========================================================================
+   BASE SHOWCASE STYLES
+   ========================================================================== */
+
+.wood-species-showcase {
+  /* Layout */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  /* Padding */
+  padding: var(--padding-lg);
+
+  /* Background (inherited from WoodPanel) */
+  background-color: var(--bg-secondary);
+  background-image: var(--wood-texture-url, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Border */
+  border-radius: var(--radius-wood-lg);
+
+  /* Text */
+  color: var(--text-primary);
+  font-family: var(--font-family-body);
+
+  /* Overflow */
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   HEADER STYLES
+   ========================================================================== */
+
+.wood-species-showcase__header {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-bottom: var(--margin-lg);
+  padding-bottom: var(--padding-md);
+
+  /* Border */
+  border-bottom: 1px solid var(--border-subtle);
+
+  /* Text alignment */
+  text-align: center;
+}
+
+.wood-species-showcase__title {
+  /* Typography */
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+}
+
+.wood-species-showcase__subtitle {
+  /* Typography */
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  line-height: var(--line-height-normal);
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   GRID LAYOUT
+   ========================================================================== */
+
+.wood-species-showcase__grid {
+  /* Grid layout */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--gap-lg);
+
+  /* Spacing */
+  width: 100%;
+}
+
+/* List layout modifier */
+.wood-species-showcase__grid--list {
+  grid-template-columns: 1fr;
+  gap: var(--gap-md);
+}
+
+/* Comparison mode modifier */
+.wood-species-showcase__grid--comparison {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--gap-xl);
+}
+
+/* ==========================================================================
+   SHOWCASE ITEM
+   ========================================================================== */
+
+.wood-species-showcase__item {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  /* Transition */
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+/* Comparison mode item */
+.wood-species-showcase__item--comparison {
+  /* Slightly larger in comparison mode */
+}
+
+/* ==========================================================================
+   SPECIES CARD STYLES
+   ========================================================================== */
+
+.wood-species-showcase__card {
+  /* Full height */
+  height: 100%;
+
+  /* Transition */
+  transition:
+    transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+/* Interactive card */
+.wood-species-showcase__card--interactive {
+  cursor: pointer;
+}
+
+.wood-species-showcase__card--interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-wood-lg);
+}
+
+/* Selected card */
+.wood-species-showcase__card--selected {
+  border-color: var(--border-focus);
+  box-shadow:
+    var(--shadow-wood-lg),
+    0 0 0 2px var(--border-focus);
+}
+
+.wood-species-showcase__card--selected .wood-species-showcase__name {
+  color: var(--wood-accent);
+}
+
+/* ==========================================================================
+   SPECIES NAME
+   ========================================================================== */
+
+.wood-species-showcase__name {
+  /* Typography */
+  margin: 0 0 var(--margin-sm) 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+
+  /* Transition */
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+/* ==========================================================================
+   SPECIES DESCRIPTION
+   ========================================================================== */
+
+.wood-species-showcase__description {
+  /* Typography */
+  margin: 0 0 var(--margin-md) 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+
+  /* Truncate after 3 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   TECHNICAL DETAILS
+   ========================================================================== */
+
+.wood-species-showcase__technical {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+
+  /* Spacing */
+  margin: var(--margin-md) 0;
+  padding: var(--padding-md);
+
+  /* Background */
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-wood-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.wood-species-showcase__technical-title {
+  /* Typography */
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-display);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.wood-species-showcase__grain-pattern {
+  /* Typography */
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Technical specs */
+.wood-species-showcase__specs {
+  /* Layout */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-top: var(--margin-sm);
+}
+
+.wood-species-showcase__spec {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+
+  /* Padding */
+  padding: var(--padding-sm);
+
+  /* Background */
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-wood-sm);
+}
+
+.wood-species-showcase__spec-label {
+  /* Typography */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.wood-species-showcase__spec-value {
+  /* Typography */
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+/* Recommended uses */
+.wood-species-showcase__uses {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-top: var(--margin-sm);
+}
+
+.wood-species-showcase__uses-title {
+  /* Typography */
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.wood-species-showcase__uses-list {
+  /* Reset list styles */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.wood-species-showcase__use-item {
+  /* Typography */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  line-height: var(--line-height-normal);
+
+  /* Bullet point */
+  padding-left: var(--padding-md);
+  position: relative;
+}
+
+.wood-species-showcase__use-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--wood-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ==========================================================================
+   COLOR SWATCHES
+   ========================================================================== */
+
+.wood-species-showcase__colors {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-top: var(--margin-md);
+  padding-top: var(--padding-md);
+
+  /* Border */
+  border-top: 1px solid var(--border-subtle);
+}
+
+.wood-species-showcase__colors-label {
+  /* Typography */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.wood-species-showcase__color-swatch-container {
+  /* Layout */
+  display: flex;
+  gap: var(--gap-sm);
+  flex-wrap: wrap;
+}
+
+.wood-species-showcase__color-swatch {
+  /* Size */
+  width: 2.5rem;
+  height: 2.5rem;
+
+  /* Shape */
+  border-radius: var(--radius-full);
+
+  /* Border */
+  border: 2px solid var(--border-default);
+  box-shadow: var(--shadow-wood-sm);
+
+  /* Transition */
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  /* Cursor */
+  cursor: pointer;
+
+  /* Flex */
+  flex-shrink: 0;
+}
+
+.wood-species-showcase__color-swatch:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-wood-md);
+}
+
+/* Color swatch size variants */
+.wood-species-showcase--list .wood-species-showcase__color-swatch {
+  width: 2rem;
+  height: 2rem;
+}
+
+.wood-species-showcase--comparison .wood-species-showcase__color-swatch {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ==========================================================================
+   LAYOUT MODIFIERS
+   ========================================================================== */
+
+/* Grid layout (default) */
+.wood-species-showcase--grid {
+  /* Uses default grid styles */
+}
+
+/* List layout */
+.wood-species-showcase--list {
+  padding: var(--padding-md);
+}
+
+.wood-species-showcase--list .wood-species-showcase__grid {
+  grid-template-columns: 1fr;
+}
+
+.wood-species-showcase--list .wood-species-showcase__card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.wood-species-showcase--list .wood-species-showcase__card > * {
+  flex: 1;
+}
+
+.wood-species-showcase--list .wood-species-showcase__name {
+  font-size: var(--font-size-lg);
+  margin-right: var(--margin-md);
+}
+
+.wood-species-showcase--list .wood-species-showcase__description {
+  -webkit-line-clamp: 2;
+  margin-right: var(--margin-md);
+}
+
+.wood-species-showcase--list .wood-species-showcase__colors {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  flex-direction: row;
+  align-items: center;
+}
+
+.wood-species-showcase--list .wood-species-showcase__colors-label {
+  margin-right: var(--margin-sm);
+}
+
+/* Comparison layout */
+.wood-species-showcase--comparison {
+  padding: var(--padding-xl);
+}
+
+.wood-species-showcase--comparison .wood-species-showcase__grid {
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--gap-2xl);
+}
+
+.wood-species-showcase--comparison .wood-species-showcase__card {
+  height: auto;
+}
+
+.wood-species-showcase--comparison .wood-species-showcase__technical {
+  display: block;
+}
+
+/* ==========================================================================
+   INTERACTIVE STATE
+   ========================================================================== */
+
+.wood-species-showcase--interactive .wood-species-showcase__item:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/* Small screens (mobile) */
+@media (max-width: 640px) {
+  .wood-species-showcase {
+    padding: var(--padding-md);
+  }
+
+  .wood-species-showcase__grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-md);
+  }
+
+  .wood-species-showcase__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .wood-species-showcase__subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .wood-species-showcase__name {
+    font-size: var(--font-size-lg);
+  }
+
+  .wood-species-showcase__description {
+    font-size: var(--font-size-xs);
+    -webkit-line-clamp: 2;
+  }
+
+  .wood-species-showcase__technical {
+    padding: var(--padding-sm);
+  }
+
+  .wood-species-showcase__specs {
+    grid-template-columns: 1fr;
+    gap: var(--gap-xs);
+  }
+
+  .wood-species-showcase__color-swatch {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* List mode on mobile */
+  .wood-species-showcase--list .wood-species-showcase__card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wood-species-showcase--list .wood-species-showcase__colors {
+    margin-top: var(--margin-md);
+    padding-top: var(--padding-md);
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+/* Medium screens (tablet) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .wood-species-showcase__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wood-species-showcase--comparison .wood-species-showcase__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large screens (desktop) */
+@media (min-width: 1025px) {
+  .wood-species-showcase__grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .wood-species-showcase--comparison .wood-species-showcase__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT
+   ========================================================================== */
+
+[data-theme='dark'] .wood-species-showcase,
+.dark .wood-species-showcase {
+  color: var(--text-primary-dark);
+}
+
+[data-theme='dark'] .wood-species-showcase__title,
+.dark .wood-species-showcase__title {
+  color: var(--text-primary-dark);
+}
+
+[data-theme='dark'] .wood-species-showcase__subtitle,
+.dark .wood-species-showcase__subtitle {
+  color: var(--text-secondary-dark);
+}
+
+[data-theme='dark'] .wood-species-showcase__description,
+.dark .wood-species-showcase__description {
+  color: var(--text-secondary-dark);
+}
+
+[data-theme='dark'] .wood-species-showcase__technical,
+.dark .wood-species-showcase__technical {
+  background-color: var(--bg-tertiary-dark);
+  border-color: var(--border-subtle-dark);
+}
+
+[data-theme='dark'] .wood-species-showcase__spec,
+.dark .wood-species-showcase__spec {
+  background-color: var(--bg-surface-dark);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-species-showcase__card,
+  .wood-species-showcase__card--interactive,
+  .wood-species-showcase__color-swatch {
+    transition: none;
+  }
+
+  .wood-species-showcase__card--interactive:hover,
+  .wood-species-showcase__color-swatch:hover {
+    transform: none;
+  }
+
+  .wood-species-showcase--interactive .wood-species-showcase__item:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+  .wood-species-showcase__card--selected {
+    border-width: 3px;
+    box-shadow:
+      var(--shadow-wood-md),
+      0 0 0 3px var(--border-focus);
+  }
+
+  .wood-species-showcase__color-swatch {
+    border-width: 3px;
+  }
+
+  .wood-species-showcase__technical {
+    border-width: 2px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+/* Focus visible for keyboard navigation */
+.wood-species-showcase__card:focus-visible {
+  outline: var(--state-focus-offset) solid var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+}
+
+.wood-species-showcase__color-swatch:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Screen reader only content */
+.wood-species-showcase .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   LOADING STATE
+   ========================================================================== */
+
+.wood-species-showcase--loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.wood-species-showcase--loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: wood-species-shimmer 1.5s infinite;
+  z-index: 10;
+}
+
+@keyframes wood-species-shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+
+.wood-species-showcase__empty {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* Spacing */
+  padding: var(--padding-2xl);
+  text-align: center;
+
+  /* Typography */
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.wood-species-showcase__empty-title {
+  margin: 0 0 var(--margin-sm) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.wood-species-showcase__empty-description {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}

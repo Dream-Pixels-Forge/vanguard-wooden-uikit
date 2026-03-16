@@ -1,0 +1,804 @@
+/**
+ * WoodCard Component Styles
+ *
+ * Comprehensive CSS styles for the WoodCard component using CSS custom properties
+ * from the theme token system. Supports slot-based layouts, elevation levels,
+ * hover effects, and interactive states.
+ *
+ * @version 2.0.0
+ * @author Vanguard UI Kit Team
+ */
+
+/* ==========================================================================
+   BASE CARD STYLES
+   ========================================================================== */
+
+.wood-card {
+  /* Positioning and display */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  /* Box model */
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 8rem;
+
+  /* Background with wood texture (inherited from WoodPanel) */
+  background-color: var(--bg-secondary);
+  background-image: var(--wood-texture-url, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Border */
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-wood-md);
+
+  /* Shadow (elevation-based) */
+  box-shadow: var(--shadow-wood-sm);
+
+  /* Transition */
+  transition:
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+
+  /* Text */
+  color: var(--text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+
+  /* Overflow */
+  overflow: hidden;
+
+  /* Accessibility */
+  isolation: isolate;
+}
+
+/* ==========================================================================
+   ELEVATION LEVELS
+   ========================================================================== */
+
+/* No elevation - flat card */
+.wood-card--elevation-none {
+  box-shadow: none;
+}
+
+/* Low elevation - subtle shadow */
+.wood-card--elevation-low {
+  box-shadow: var(--shadow-wood-sm);
+}
+
+/* Medium elevation - standard card shadow */
+.wood-card--elevation-medium {
+  box-shadow: var(--shadow-wood-md);
+}
+
+/* High elevation - prominent shadow for floating effect */
+.wood-card--elevation-high {
+  box-shadow: var(--shadow-wood-lg);
+}
+
+/* ==========================================================================
+   SIZE VARIANTS
+   ========================================================================== */
+
+/* Small - compact cards */
+.wood-card--size-sm {
+  min-height: 6rem;
+  padding: var(--padding-sm);
+}
+
+.wood-card--size-sm .wood-card__header {
+  padding-bottom: var(--padding-xs);
+}
+
+.wood-card--size-sm .wood-card__content {
+  padding: var(--padding-xs) 0;
+}
+
+.wood-card--size-sm .wood-card__footer {
+  padding-top: var(--padding-xs);
+}
+
+/* Medium - standard cards (default) */
+.wood-card--size-md {
+  min-height: 8rem;
+  padding: var(--padding-md);
+}
+
+.wood-card--size-md .wood-card__header {
+  padding-bottom: var(--padding-sm);
+}
+
+.wood-card--size-md .wood-card__content {
+  padding: var(--padding-sm) 0;
+}
+
+.wood-card--size-md .wood-card__footer {
+  padding-top: var(--padding-sm);
+}
+
+/* Large - spacious cards */
+.wood-card--size-lg {
+  min-height: 10rem;
+  padding: var(--padding-lg);
+}
+
+.wood-card--size-lg .wood-card__header {
+  padding-bottom: var(--padding-md);
+}
+
+.wood-card--size-lg .wood-card__content {
+  padding: var(--padding-md) 0;
+}
+
+.wood-card--size-lg .wood-card__footer {
+  padding-top: var(--padding-md);
+}
+
+/* Extra Large - feature cards */
+.wood-card--size-xl {
+  min-height: 12rem;
+  padding: var(--padding-xl);
+}
+
+.wood-card--size-xl .wood-card__header {
+  padding-bottom: var(--padding-lg);
+}
+
+.wood-card--size-xl .wood-card__content {
+  padding: var(--padding-lg) 0;
+}
+
+.wood-card--size-xl .wood-card__footer {
+  padding-top: var(--padding-lg);
+}
+
+/* ==========================================================================
+   ORIENTATION
+   ========================================================================== */
+
+/* Vertical orientation (default) */
+.wood-card--orientation-vertical {
+  flex-direction: column;
+}
+
+/* Horizontal orientation */
+.wood-card--orientation-horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.wood-card--orientation-horizontal .wood-card__media {
+  width: 40%;
+  max-width: 200px;
+  flex-shrink: 0;
+}
+
+.wood-card--orientation-horizontal .wood-card__body {
+  flex: 1;
+}
+
+/* ==========================================================================
+   INTERACTIVE STATES
+   ========================================================================== */
+
+/* Hoverable card */
+.wood-card--hoverable {
+  cursor: pointer;
+}
+
+.wood-card--hoverable:hover {
+  box-shadow: var(--shadow-wood-lg);
+  transform: translateY(var(--transform-translate-hover-y));
+}
+
+.wood-card--hoverable:active {
+  box-shadow: var(--shadow-wood-sm);
+  transform: translateY(0);
+}
+
+/* Clickable card (acts like button) */
+.wood-card--clickable {
+  cursor: pointer;
+}
+
+.wood-card--clickable:hover {
+  box-shadow: var(--shadow-wood-lg);
+  transform: translateY(var(--transform-translate-hover-y));
+  background-color: var(--state-hover-bg);
+}
+
+.wood-card--clickable:active {
+  box-shadow: var(--shadow-wood-sm);
+  transform: translateY(0);
+  background-color: var(--state-active-bg);
+}
+
+.wood-card--clickable:focus-visible {
+  outline: var(--state-focus-offset) solid var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+}
+
+/* Selected/active card */
+.wood-card--selected {
+  border-color: var(--border-focus);
+  box-shadow:
+    var(--shadow-wood-md),
+    0 0 0 2px var(--border-focus);
+}
+
+/* Disabled card */
+.wood-card--disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   COMPACT MODE
+   ========================================================================== */
+
+.wood-card--compact {
+  padding: var(--padding-sm);
+}
+
+.wood-card--compact .wood-card__header {
+  padding-bottom: var(--padding-xs);
+}
+
+.wood-card--compact .wood-card__content {
+  padding: var(--padding-xs) 0;
+}
+
+.wood-card--compact .wood-card__footer {
+  padding-top: var(--padding-xs);
+}
+
+/* ==========================================================================
+   DIVIDERS
+   ========================================================================== */
+
+.wood-card--dividers .wood-card__header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wood-card--dividers .wood-card__content {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wood-card--dividers .wood-card__footer {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   SLOT STYLES - HEADER
+   ========================================================================== */
+
+.wood-card__header {
+  position: relative;
+  z-index: 1;
+
+  /* Typography */
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+
+  /* Spacing */
+  margin-bottom: var(--margin-sm);
+
+  /* Flex layout for header content */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.wood-card__header h1,
+.wood-card__header h2,
+.wood-card__header h3,
+.wood-card__header h4,
+.wood-card__header h5,
+.wood-card__header h6 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.wood-card__header--subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-secondary);
+  margin-top: var(--margin-xs);
+}
+
+/* ==========================================================================
+   SLOT STYLES - CONTENT
+   ========================================================================== */
+
+.wood-card__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+
+  /* Typography */
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--text-primary);
+
+  /* Spacing */
+  margin: 0;
+}
+
+.wood-card__content p {
+  margin: 0 0 var(--margin-sm) 0;
+}
+
+.wood-card__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SLOT STYLES - FOOTER
+   ========================================================================== */
+
+.wood-card__footer {
+  position: relative;
+  z-index: 1;
+
+  /* Flex layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-top: var(--margin-md);
+}
+
+/* ==========================================================================
+   SLOT STYLES - ACTIONS
+   ========================================================================== */
+
+.wood-card__actions {
+  position: relative;
+  z-index: 1;
+
+  /* Flex layout */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm);
+
+  /* Spacing */
+  margin-top: var(--margin-sm);
+}
+
+/* Action buttons alignment variants */
+.wood-card__actions--left {
+  justify-content: flex-start;
+}
+
+.wood-card__actions--center {
+  justify-content: center;
+}
+
+.wood-card__actions--right {
+  justify-content: flex-end;
+}
+
+.wood-card__actions--spread {
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   SLOT STYLES - MEDIA
+   ========================================================================== */
+
+.wood-card__media {
+  position: relative;
+  z-index: 1;
+
+  /* Aspect ratio container */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+
+  /* Background */
+  background-color: var(--bg-tertiary);
+
+  /* Spacing */
+  margin: calc(var(--margin-md) * -1) calc(var(--margin-md) * -1) var(--margin-md);
+}
+
+/* Media at top (default) */
+.wood-card__media--top {
+  order: -1;
+  margin-top: calc(var(--margin-md) * -1);
+  margin-left: calc(var(--margin-md) * -1);
+  margin-right: calc(var(--margin-md) * -1);
+  margin-bottom: var(--margin-md);
+  border-radius: calc(var(--radius-wood-md) - 1px) calc(var(--radius-wood-md) - 1px) 0 0;
+}
+
+/* Media content (images, videos) */
+.wood-card__media img,
+.wood-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Media hover effect */
+.wood-card--hoverable .wood-card__media img:hover,
+.wood-card--clickable .wood-card__media img:hover {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SLOT STYLES - AVATAR
+   ========================================================================== */
+
+.wood-card__avatar-wrapper {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 10;
+}
+
+.wood-card__avatar {
+  /* Size */
+  width: 3rem;
+  height: 3rem;
+
+  /* Shape */
+  border-radius: var(--radius-full);
+  overflow: hidden;
+
+  /* Background */
+  background-color: var(--bg-tertiary);
+
+  /* Flex center for avatar content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Border */
+  border: 2px solid var(--border-default);
+  box-shadow: var(--shadow-wood-sm);
+}
+
+.wood-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Avatar size variants */
+.wood-card--size-sm .wood-card__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.wood-card--size-lg .wood-card__avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.wood-card--size-xl .wood-card__avatar {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* ==========================================================================
+   SLOT STYLES - BADGE
+   ========================================================================== */
+
+.wood-card__badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  z-index: 10;
+
+  /* Badge styling */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-xs) var(--padding-sm);
+
+  /* Typography */
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+
+  /* Background */
+  background-color: var(--bg-primary);
+  color: var(--text-inverse);
+
+  /* Border */
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-wood-sm);
+}
+
+/* ==========================================================================
+   HAS-* MODIFIERS
+   ========================================================================== */
+
+/* Card with media */
+.wood-card--has-media {
+  /* Adjust padding when media is present */
+}
+
+.wood-card--has-media .wood-card__media {
+  /* Media styles already defined above */
+}
+
+/* Card with avatar */
+.wood-card--has-avatar {
+  /* Avatar positioned absolutely */
+}
+
+/* Card with badge */
+.wood-card--has-badge {
+  /* Badge positioned absolutely */
+}
+
+/* Card with header */
+.wood-card--has-header .wood-card__header {
+  /* Header styles already defined above */
+}
+
+/* Card with footer */
+.wood-card--has-footer .wood-card__footer {
+  /* Footer styles already defined above */
+}
+
+/* ==========================================================================
+   WOOD SPECIES VARIANTS
+   ========================================================================== */
+
+/* Oak - Warm, prominent grain */
+.wood-card.wood-panel--oak {
+  --wood-bg-dark: var(--wood-oak-dark);
+  --wood-bg-medium: var(--wood-oak-medium);
+  --wood-bg-light: var(--wood-oak-light);
+  --wood-accent: var(--wood-oak-gold);
+}
+
+/* Walnut - Dark, fine grain */
+.wood-card.wood-panel--walnut {
+  --wood-bg-dark: var(--wood-walnut-dark);
+  --wood-bg-medium: var(--wood-walnut-medium);
+  --wood-bg-light: var(--wood-walnut-light);
+  --wood-accent: var(--wood-walnut-gold);
+}
+
+/* Cherry - Reddish-brown, subtle grain */
+.wood-card.wood-panel--cherry {
+  --wood-bg-dark: var(--wood-cherry-dark);
+  --wood-bg-medium: var(--wood-cherry-medium);
+  --wood-bg-light: var(--wood-cherry-light);
+  --wood-accent: var(--wood-cherry-gold);
+}
+
+/* Mahogany - Deep red-brown, luxurious */
+.wood-card.wood-panel--mahogany {
+  --wood-bg-dark: var(--wood-mahogany-dark);
+  --wood-bg-medium: var(--wood-mahogany-medium);
+  --wood-bg-light: var(--wood-mahogany-light);
+  --wood-accent: var(--wood-mahogany-gold);
+}
+
+/* ==========================================================================
+   FINISH VARIANTS
+   ========================================================================== */
+
+/* Natural - Raw wood appearance */
+.wood-card--natural {
+  filter: saturate(1) brightness(1);
+}
+
+/* Matte - Non-reflective, flat */
+.wood-card--matte {
+  filter: saturate(0.9) brightness(0.95);
+}
+
+/* Satin - Semi-gloss with subtle sheen */
+.wood-card--satin {
+  filter: saturate(1.1) brightness(1.05);
+  box-shadow:
+    var(--shadow-wood-md),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Gloss - High-shine, reflective */
+.wood-card--gloss {
+  filter: saturate(1.2) brightness(1.1);
+  box-shadow:
+    var(--shadow-wood-md),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.wood-card--gloss::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+/* ==========================================================================
+   LOADING STATE
+   ========================================================================== */
+
+.wood-card.wood-panel--loading {
+  overflow: hidden;
+}
+
+.wood-card.wood-panel--loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: wood-card-shimmer 1.5s infinite;
+  z-index: 3;
+}
+
+@keyframes wood-card-shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT
+   ========================================================================== */
+
+[data-theme='dark'] .wood-card,
+.dark .wood-card {
+  box-shadow: var(--shadow-wood-sm);
+}
+
+[data-theme='dark'] .wood-card--hoverable:hover,
+.dark .wood-card--hoverable:hover {
+  box-shadow: var(--shadow-wood-lg);
+}
+
+[data-theme='dark'] .wood-card--clickable:hover,
+.dark .wood-card--clickable:hover {
+  background-color: var(--state-hover-bg-dark);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-card,
+  .wood-card--hoverable,
+  .wood-card--clickable {
+    transition: none;
+  }
+
+  .wood-card--hoverable:hover,
+  .wood-card--clickable:hover {
+    transform: none;
+  }
+
+  .wood-card__media img,
+  .wood-card__media video {
+    transition: none;
+  }
+
+  .wood-card.wood-panel--loading::before {
+    animation: none;
+    left: 0;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+  .wood-card {
+    border-width: 2px;
+    border-color: var(--text-primary);
+  }
+
+  .wood-card--selected {
+    box-shadow:
+      var(--shadow-wood-md),
+      0 0 0 3px var(--border-focus);
+  }
+
+  .wood-card--gloss::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+/* Small screens */
+@media (max-width: 640px) {
+  .wood-card--size-lg,
+  .wood-card--size-xl {
+    padding: var(--padding-md);
+  }
+
+  .wood-card--orientation-horizontal {
+    flex-direction: column;
+  }
+
+  .wood-card--orientation-horizontal .wood-card__media {
+    width: 100%;
+    max-width: none;
+  }
+
+  .wood-card__avatar-wrapper {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+  }
+
+  .wood-card__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Medium screens */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .wood-card--size-xl {
+    padding: var(--padding-lg);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+/* Focus visible for keyboard navigation */
+.wood-card:focus-visible {
+  outline: var(--state-focus-offset) solid var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+}
+
+/* Screen reader only content */
+.wood-card .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,900 @@
+/**
+ * WoodNavigation Component Styles
+ *
+ * Comprehensive CSS styles for the WoodNavigation component featuring:
+ * - Responsive design (mobile-first)
+ * - Horizontal and vertical orientations
+ * - Sticky behavior with scroll states
+ * - Mobile menu with hamburger toggle
+ * - Submenu dropdowns
+ * - Active states and hover effects
+ * - Badge positioning
+ * - Logo/brand styling
+ * - Accessibility features
+ * - Wood texture integration
+ *
+ * @version 2.0.0
+ * @author Vanguard UI Kit Team
+ */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES
+   ========================================================================== */
+
+.wood-nav {
+  /* Navigation dimensions */
+  --nav-height: 4rem;
+  --nav-mobile-height: 3.5rem;
+  --nav-item-height: 2.75rem;
+  --nav-item-padding-x: 1rem;
+  --nav-item-padding-y: 0.5rem;
+  --nav-brand-width: 12rem;
+
+  /* Navigation colors */
+  --nav-text-color: var(--text-primary, #1a1a1a);
+  --nav-text-hover: var(--text-focus, #2d2d2d);
+  --nav-text-active: var(--text-primary, #1a1a1a);
+  --nav-text-disabled: var(--text-disabled, #999);
+  --nav-bg: transparent;
+  --nav-bg-hover: rgba(0, 0, 0, 0.05);
+  --nav-bg-active: rgba(0, 0, 0, 0.08);
+  --nav-border-color: var(--border-subtle, rgba(0, 0, 0, 0.1));
+
+  /* Badge colors */
+  --nav-badge-bg: var(--state-danger-bg, #dc2626);
+  --nav-badge-color: #fff;
+  --nav-badge-min-width: 1.25rem;
+  --nav-badge-height: 1.25rem;
+  --nav-badge-radius: 9999px;
+
+  /* Icon sizing */
+  --nav-icon-size: 1.25rem;
+
+  /* Chevron sizing */
+  --nav-chevron-size: 1rem;
+
+  /* Transitions */
+  --nav-transition-duration: var(--duration-normal, 200ms);
+  --nav-transition-timing: var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1));
+
+  /* Mobile menu */
+  --nav-mobile-overlay-bg: rgba(0, 0, 0, 0.5);
+  --nav-mobile-bg: var(--bg-secondary, #f5f5f5);
+
+  /* Z-index layers */
+  --nav-z-index: var(--z-sticky, 100);
+  --nav-mobile-z-index: var(--z-modal, 1000);
+  --nav-overlay-z-index: var(--z-modal-backdrop, 999);
+}
+
+/* ==========================================================================
+   BASE NAVIGATION STYLES
+   ========================================================================== */
+
+.wood-nav {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: var(--nav-height);
+
+  /* Wood texture from WoodPanel */
+  background-color: var(--bg-secondary);
+  background-image: var(--wood-texture-url, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Border */
+  border-bottom: 1px solid var(--nav-border-color);
+
+  /* Shadow */
+  box-shadow: var(--shadow-wood-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+
+  /* Transition */
+  transition:
+    box-shadow var(--nav-transition-duration) var(--nav-transition-timing),
+    transform var(--nav-transition-duration) var(--nav-transition-timing),
+    background-color var(--nav-transition-duration) var(--nav-transition-timing);
+
+  /* Text */
+  color: var(--nav-text-color);
+  font-family: var(--font-family-body, inherit);
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--line-height-normal, 1.5);
+
+  /* Z-index */
+  z-index: var(--nav-z-index);
+
+  /* Accessibility */
+  isolation: isolate;
+}
+
+/* Navigation container */
+.wood-nav__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--nav-height);
+  padding: 0 var(--spacing-md, 1rem);
+  z-index: 2;
+}
+
+/* ==========================================================================
+   BRAND/LOGO SECTION
+   ========================================================================== */
+
+.wood-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  flex-shrink: 0;
+}
+
+.wood-nav__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  max-height: 100%;
+
+  /* Image sizing */
+  & img {
+    height: 100%;
+    max-height: 2.5rem;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Transition */
+  transition: transform var(--nav-transition-duration) var(--nav-transition-timing);
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: var(--state-focus-offset, 2px) solid var(--state-focus-outline, #3b82f6);
+    outline-offset: var(--state-focus-offset, 2px);
+  }
+}
+
+.wood-nav__brand-name {
+  display: block;
+  font-size: var(--font-size-lg, 1.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--nav-text-color);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--nav-text-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--state-focus-offset, 2px) solid var(--state-focus-outline, #3b82f6);
+    outline-offset: var(--state-focus-offset, 2px);
+  }
+}
+
+/* ==========================================================================
+   DESKTOP NAVIGATION MENU
+   ========================================================================== */
+
+.wood-nav__menu--desktop {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-xs, 0.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.wood-nav__menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* ==========================================================================
+   NAVIGATION ITEM STYLES
+   ========================================================================== */
+
+.wood-nav__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  height: var(--nav-item-height);
+  padding: var(--nav-item-padding-y) var(--nav-item-padding-x);
+  color: var(--nav-text-color);
+  text-decoration: none;
+  font-size: var(--font-size-md, 0.9375rem);
+  font-weight: var(--font-weight-medium, 500);
+  white-space: nowrap;
+  border-radius: var(--radius-md, 0.375rem);
+  transition:
+    background-color var(--nav-transition-duration) var(--nav-transition-timing),
+    color var(--nav-transition-duration) var(--nav-transition-timing),
+    box-shadow var(--nav-transition-duration) var(--nav-transition-timing);
+
+  /* Hover state */
+  &:hover {
+    background-color: var(--nav-bg-hover);
+    color: var(--nav-text-hover);
+  }
+
+  /* Focus state */
+  &:focus-visible {
+    outline: var(--state-focus-offset, 2px) solid var(--state-focus-outline, #3b82f6);
+    outline-offset: var(--state-focus-offset, 2px);
+    background-color: var(--nav-bg-hover);
+  }
+
+  /* Active state */
+  &.wood-nav__item--active {
+    background-color: var(--nav-bg-active);
+    color: var(--nav-text-active);
+    font-weight: var(--font-weight-semibold, 600);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--nav-item-padding-x);
+      right: var(--nav-item-padding-x);
+      height: 2px;
+      background-color: var(--nav-text-active);
+      border-radius: var(--radius-full, 9999px);
+    }
+  }
+
+  /* Disabled state */
+  &.wood-nav__item--disabled {
+    color: var(--nav-text-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Icon styling */
+  .wood-nav__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    flex-shrink: 0;
+
+    & img,
+    & svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  /* Label */
+  .wood-nav__label {
+    flex: 1 1 auto;
+  }
+}
+
+/* ==========================================================================
+   BADGE STYLES
+   ========================================================================== */
+
+.wood-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--nav-badge-min-width);
+  height: var(--nav-badge-height);
+  padding: 0 var(--spacing-xs, 0.375rem);
+  background-color: var(--nav-badge-bg);
+  color: var(--nav-badge-color);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1;
+  border-radius: var(--nav-badge-radius);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CHEVRON/SUBMENU INDICATOR
+   ========================================================================== */
+
+.wood-nav__chevron {
+  width: var(--nav-chevron-size);
+  height: var(--nav-chevron-size);
+  flex-shrink: 0;
+  transition: transform var(--nav-transition-duration) var(--nav-transition-timing);
+
+  /* Horizontal orientation - chevron points down */
+  &.wood-nav__chevron--horizontal {
+    transform: rotate(0deg);
+  }
+
+  /* Vertical orientation - chevron points right */
+  &.wood-nav__chevron--vertical {
+    transform: rotate(0deg);
+  }
+}
+
+/* Rotate chevron when submenu is open (for future interaction) */
+.wood-nav__item--has-children:hover .wood-nav__chevron--horizontal {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   SUBMENU STYLES
+   ========================================================================== */
+
+.wood-nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  min-width: 12rem;
+  padding: var(--spacing-sm, 0.5rem);
+  list-style: none;
+  margin: 0;
+  background-color: var(--bg-secondary, #fff);
+  border: 1px solid var(--nav-border-color);
+  border-radius: var(--radius-md, 0.375rem);
+  box-shadow: var(--shadow-wood-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+  z-index: calc(var(--nav-z-index) + 10);
+
+  /* Horizontal submenu - dropdown from top */
+  &.wood-nav__submenu--horizontal {
+    left: 0;
+    top: 100%;
+    margin-top: var(--spacing-xs, 0.25rem);
+  }
+
+  /* Vertical submenu - nested to the side */
+  &.wood-nav__submenu--vertical {
+    left: 100%;
+    top: 0;
+    margin-left: var(--spacing-xs, 0.25rem);
+  }
+}
+
+/* Show submenu on hover (desktop) */
+@media (min-width: 768px) {
+  .wood-nav__menu-item--has-children:hover > .wood-nav__submenu {
+    display: flex;
+  }
+}
+
+/* Submenu items */
+.wood-nav__submenu .wood-nav__item {
+  height: auto;
+  padding: var(--spacing-sm, 0.5rem) var(--spacing-md, 0.75rem);
+  border-radius: var(--radius-sm, 0.25rem);
+
+  &:hover {
+    background-color: var(--nav-bg-hover);
+  }
+
+  &.wood-nav__item--active {
+    background-color: var(--nav-bg-active);
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   ACTIONS SECTION
+   ========================================================================== */
+
+.wood-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  margin-left: auto;
+}
+
+.wood-nav__actions--desktop {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   MOBILE MENU TOGGLE (HAMBURGER)
+   ========================================================================== */
+
+.wood-nav__mobile-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md, 0.375rem);
+  cursor: pointer;
+  transition: background-color var(--nav-transition-duration) var(--nav-transition-timing);
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  &:hover {
+    background-color: var(--nav-bg-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--state-focus-offset, 2px) solid var(--state-focus-outline, #3b82f6);
+    outline-offset: var(--state-focus-offset, 2px);
+    background-color: var(--nav-bg-hover);
+  }
+}
+
+.wood-nav__hamburger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1.25rem;
+  height: 1rem;
+}
+
+.wood-nav__hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: var(--radius-full, 9999px);
+  transition: transform var(--nav-transition-duration) var(--nav-transition-timing),
+    opacity var(--nav-transition-duration) var(--nav-transition-timing);
+
+  &:nth-child(1) {
+    transform-origin: left center;
+  }
+
+  &:nth-child(2) {
+    transform-origin: left center;
+  }
+
+  &:nth-child(3) {
+    transform-origin: left center;
+  }
+}
+
+/* Hamburger animation when menu is open */
+.wood-nav--mobile-open .wood-nav__hamburger-line {
+  &:nth-child(1) {
+    transform: rotate(45deg) translate(2px, -2px);
+  }
+
+  &:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  &:nth-child(3) {
+    transform: rotate(-45deg) translate(2px, 2px);
+  }
+}
+
+/* ==========================================================================
+   MOBILE NAVIGATION MENU
+   ========================================================================== */
+
+.wood-nav__menu-container--mobile {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  z-index: var(--nav-mobile-z-index);
+
+  @media (max-width: 767px) {
+    display: block;
+  }
+}
+
+.wood-nav__menu-container--mobile-open {
+  display: block;
+}
+
+.wood-nav__mobile-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  max-width: 20rem;
+  height: 100%;
+  padding: var(--spacing-md, 1rem);
+  background-color: var(--nav-mobile-bg);
+  box-shadow: var(--shadow-wood-lg, 2px 0 10px rgba(0, 0, 0, 0.1));
+  transform: translateX(-100%);
+  transition: transform var(--nav-transition-duration) var(--nav-transition-timing);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  .wood-nav__menu-container--mobile-open & {
+    transform: translateX(0);
+  }
+}
+
+.wood-nav__menu--mobile {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--spacing-xs, 0.25rem);
+
+  .wood-nav__item {
+    width: 100%;
+    height: auto;
+    padding: var(--spacing-md, 0.75rem) var(--spacing-lg, 1rem);
+    font-size: var(--font-size-lg, 1.0625rem);
+  }
+
+  .wood-nav__submenu {
+    position: static;
+    display: none;
+    width: 100%;
+    margin-left: var(--spacing-md, 1rem);
+    padding-left: var(--spacing-md, 1rem);
+    border-left: 2px solid var(--nav-border-color);
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .wood-nav__menu-item--has-children > .wood-nav__item:hover
+    + .wood-nav__submenu,
+  .wood-nav__menu-item--has-children > .wood-nav__item:focus
+    + .wood-nav__submenu {
+    display: flex;
+  }
+}
+
+.wood-nav__actions--mobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm, 0.5rem);
+  padding-bottom: var(--spacing-md, 1rem);
+  margin-bottom: var(--spacing-md, 1rem);
+  border-bottom: 1px solid var(--nav-border-color);
+}
+
+/* Mobile overlay backdrop */
+.wood-nav__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--nav-mobile-overlay-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--nav-transition-duration) var(--nav-transition-timing),
+    visibility var(--nav-transition-duration) var(--nav-transition-timing);
+
+  .wood-nav__menu-container--mobile-open & {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ==========================================================================
+   ORIENTATION VARIANTS
+   ========================================================================== */
+
+/* Horizontal orientation (default) */
+.wood-nav--horizontal {
+  .wood-nav__container {
+    flex-direction: row;
+  }
+}
+
+/* Vertical orientation (sidebar) */
+.wood-nav--vertical {
+  min-height: 100vh;
+  border-bottom: none;
+  border-right: 1px solid var(--nav-border-color);
+
+  .wood-nav__container {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: var(--spacing-md, 1rem);
+  }
+
+  .wood-nav__brand {
+    width: 100%;
+    padding-bottom: var(--spacing-md, 1rem);
+    margin-bottom: var(--spacing-md, 1rem);
+    border-bottom: 1px solid var(--nav-border-color);
+  }
+
+  .wood-nav__menu--desktop {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+
+  .wood-nav__menu-item {
+    width: 100%;
+    height: auto;
+  }
+
+  .wood-nav__item {
+    width: 100%;
+
+    &.wood-nav__item--active::after {
+      left: 0;
+      right: auto;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      height: 100%;
+    }
+  }
+
+  .wood-nav__actions--desktop {
+    width: 100%;
+    margin-top: auto;
+    padding-top: var(--spacing-md, 1rem);
+    margin-left: 0;
+  }
+
+  .wood-nav__mobile-toggle {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   VARIANT STYLES
+   ========================================================================== */
+
+/* Primary variant */
+.wood-nav--primary {
+  --nav-text-active: var(--text-inverse, #fff);
+  --nav-bg-active: var(--state-primary-bg, #3b82f6);
+
+  .wood-nav__item--active {
+    background-color: var(--nav-bg-active);
+    color: var(--nav-text-active);
+  }
+}
+
+/* Secondary variant */
+.wood-nav--secondary {
+  --nav-bg-hover: rgba(0, 0, 0, 0.03);
+  --nav-bg-active: rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar variant */
+.wood-nav--sidebar {
+  .wood-nav__item {
+    border-radius: var(--radius-md, 0.5rem);
+  }
+}
+
+/* Tabs variant */
+.wood-nav--tabs {
+  .wood-nav__item {
+    &.wood-nav__item--active {
+      &::after {
+        display: none;
+      }
+
+      border-bottom: 2px solid var(--nav-text-active);
+    }
+  }
+}
+
+/* ==========================================================================
+   SIZE VARIANTS
+   ========================================================================== */
+
+/* Small size */
+.wood-nav--sm {
+  --nav-height: 3rem;
+  --nav-item-height: 2.25rem;
+  --nav-item-padding-x: 0.75rem;
+  --nav-item-padding-y: 0.375rem;
+  --nav-brand-width: 10rem;
+
+  .wood-nav__brand-name {
+    font-size: var(--font-size-md, 1rem);
+  }
+
+  .wood-nav__item {
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+}
+
+/* Medium size (default) */
+.wood-nav--md {
+  /* Default values already defined */
+}
+
+/* Large size */
+.wood-nav--lg {
+  --nav-height: 4.5rem;
+  --nav-item-height: 3rem;
+  --nav-item-padding-x: 1.25rem;
+  --nav-item-padding-y: 0.625rem;
+  --nav-brand-width: 14rem;
+
+  .wood-nav__brand-name {
+    font-size: var(--font-size-xl, 1.5rem);
+  }
+
+  .wood-nav__item {
+    font-size: var(--font-size-lg, 1.0625rem);
+  }
+}
+
+/* ==========================================================================
+   STICKY NAVIGATION
+   ========================================================================== */
+
+.wood-nav--sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.wood-nav--scrolled {
+  box-shadow: var(--shadow-wood-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+  background-color: var(--bg-secondary, rgba(255, 255, 255, 0.95));
+
+  /* Backdrop blur for modern browsers */
+  @supports (backdrop-filter: blur(10px)) {
+    background-color: var(--bg-secondary, rgba(255, 255, 255, 0.9));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* ==========================================================================
+   TRANSPARENT NAVIGATION
+   ========================================================================== */
+
+.wood-nav--transparent {
+  background-color: transparent;
+  background-image: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+  &.wood-nav--scrolled {
+    background-color: var(--bg-secondary);
+    background-image: var(--wood-texture-url, none);
+    border-bottom-color: var(--nav-border-color);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+/* Focus visible styles */
+.wood-nav :focus-visible {
+  outline: var(--state-focus-offset, 2px) solid var(--state-focus-outline, #3b82f6);
+  outline-offset: var(--state-focus-offset, 2px);
+}
+
+/* Skip link support */
+.wood-nav:has(#skip-link:focus) {
+  z-index: calc(var(--nav-z-index) + 100);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wood-nav,
+  .wood-nav__item,
+  .wood-nav__logo,
+  .wood-nav__brand-name,
+  .wood-nav__mobile-toggle,
+  .wood-nav__hamburger-line,
+  .wood-nav__mobile-content,
+  .wood-nav__overlay {
+    transition: none;
+    animation: none;
+  }
+
+  .wood-nav__mobile-content {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .wood-nav {
+    border-bottom-width: 2px;
+  }
+
+  .wood-nav__item {
+    border: 1px solid transparent;
+
+    &:hover,
+    &.wood-nav__item--active {
+      border-color: var(--text-primary);
+    }
+  }
+
+  .wood-nav__badge {
+    border: 1px solid currentColor;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+/* Small screens */
+@media (max-width: 640px) {
+  .wood-nav__container {
+    padding: 0 var(--spacing-sm, 0.75rem);
+  }
+
+  .wood-nav__item {
+    padding: var(--nav-item-padding-y) calc(var(--nav-item-padding-x) * 0.75);
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT
+   ========================================================================== */
+
+[data-theme='dark'] .wood-nav,
+.dark .wood-nav {
+  --nav-text-color: var(--text-primary-dark, #f5f5f5);
+  --nav-text-hover: var(--text-secondary-dark, #e5e5e5);
+  --nav-text-active: var(--text-inverse-dark, #fff);
+  --nav-bg-hover: rgba(255, 255, 255, 0.05);
+  --nav-bg-active: rgba(255, 255, 255, 0.1);
+  --nav-border-color: var(--border-subtle-dark, rgba(255, 255, 255, 0.1));
+  --nav-mobile-bg: var(--bg-secondary-dark, #1a1a1a);
+  --nav-mobile-overlay-bg: rgba(0, 0, 0, 0.7);
+
+  box-shadow: var(--shadow-wood-sm-dark, 0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+[data-theme='dark'] .wood-nav--scrolled,
+.dark .wood-nav--scrolled {
+  box-shadow: var(--shadow-wood-md-dark, 0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  .wood-nav {
+    position: static;
+    box-shadow: none;
+    border-bottom: 1px solid #000;
+  }
+
+  .wood-nav__mobile-toggle,
+  .wood-nav__menu-container--mobile,
+  .wood-nav__overlay {
+    display: none !important;
+  }
+}

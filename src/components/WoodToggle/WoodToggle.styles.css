@@ -1,0 +1,363 @@
+/**
+ * WoodToggle Component Styles
+ *
+ * CSS styles for physics-based wood toggle switch.
+ * Features realistic animations, wood textures, and tactile feedback.
+ */
+
+/* ==========================================================================
+   TOGGLE BASE STYLES
+   ========================================================================== */
+
+.wood-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toggle-width, 64px);
+  height: var(--toggle-height, 36px);
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--toggle-height, 36px) / 2);
+  background: var(--wood-color-medium, #6b4423);
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='toggle-wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.3' numOctaves='4'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23toggle-wood)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--wood-color-medium, #6b4423) 0%, var(--wood-color-dark, #3d2817) 100%);
+  background-blend-mode: soft-light, normal;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: visible;
+}
+
+.wood-toggle:hover:not(:disabled):not(.wood-toggle--loading) {
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.wood-toggle:active:not(:disabled):not(.wood-toggle--loading) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   PHYSICS ANIMATIONS
+   ========================================================================== */
+
+.wood-toggle--physics .wood-toggle__knob {
+  transition: transform 0.1s linear;
+}
+
+.wood-toggle__knob--moving {
+  animation: knobOvershoot 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes knobOvershoot {
+  0% {
+    transform: translateX(var(--knob-start, 0));
+  }
+  60% {
+    transform: translateX(calc(var(--knob-end, 0) * 1.1));
+  }
+  100% {
+    transform: translateX(var(--knob-end, 0));
+  }
+}
+
+/* Compression effect */
+.wood-toggle--pressed {
+  transform: scale(0.97);
+}
+
+.wood-toggle--pressed .wood-toggle__knob {
+  transform: scale(0.95) translateX(var(--knob-position, 0));
+}
+
+/* ==========================================================================
+   TOGGLE TRACK
+   ========================================================================== */
+
+.wood-toggle__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Status indicators */
+.wood-toggle__indicator {
+  font-size: 10px;
+  font-weight: bold;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  user-select: none;
+}
+
+.wood-toggle__indicator--on {
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+}
+
+.wood-toggle__indicator--off {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.wood-toggle--checked .wood-toggle__indicator--on {
+  opacity: 1;
+}
+
+.wood-toggle--checked .wood-toggle__indicator--off {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   TOGGLE KNOB
+   ========================================================================== */
+
+.wood-toggle__knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: var(--knob-size, 30px);
+  height: calc(var(--toggle-height, 36px) - 8px);
+  border-radius: calc((var(--toggle-height, 36px) - 8px) / 2);
+  background: var(--wood-color-light, #8b5a2b);
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='knob-wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1 0.4' numOctaves='3'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23knob-wood)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--wood-color-light, #8b5a2b) 0%, var(--wood-color-medium, #6b4423) 100%);
+  background-blend-mode: soft-light, normal;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  cursor: grab;
+}
+
+.wood-toggle__knob:active {
+  cursor: grabbing;
+}
+
+/* Knob grip texture */
+.wood-toggle__knob-grip {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  opacity: 0.3;
+}
+
+/* ==========================================================================
+   DECORATIVE SCREWS
+   ========================================================================== */
+
+.wood-toggle__screws {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.wood-toggle__screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+}
+
+.wood-toggle__screw-head {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b7355 0%, #5d4a33 50%, #3d2817 100%);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.wood-toggle__screw-head::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.wood-toggle__screw-head::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* ==========================================================================
+   LOADING STATE
+   ========================================================================== */
+
+.wood-toggle--loading {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.wood-toggle__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: inherit;
+}
+
+.wood-toggle__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--wood-color-gold, #c9a227);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   DISABLED STATE
+   ========================================================================== */
+
+.wood-toggle--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.3);
+}
+
+.wood-toggle--disabled .wood-toggle__knob {
+  cursor: not-allowed;
+  filter: grayscale(0.3);
+}
+
+/* ==========================================================================
+   LABEL
+   ========================================================================== */
+
+.wood-toggle__label {
+  margin-left: 12px;
+  font-size: 14px;
+  color: var(--text-primary, #f5e6d3);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  user-select: none;
+}
+
+.wood-toggle--label-left {
+  flex-direction: row-reverse;
+}
+
+.wood-toggle--label-left .wood-toggle__label {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+/* ==========================================================================
+   SIZE VARIANTS
+   ========================================================================== */
+
+.wood-toggle--sm {
+  --toggle-width: 48px;
+  --toggle-height: 28px;
+  --knob-size: 24px;
+}
+
+.wood-toggle--md {
+  --toggle-width: 64px;
+  --toggle-height: 36px;
+  --knob-size: 30px;
+}
+
+.wood-toggle--lg {
+  --toggle-width: 80px;
+  --toggle-height: 44px;
+  --knob-size: 38px;
+}
+
+.wood-toggle--xl {
+  --toggle-width: 96px;
+  --toggle-height: 52px;
+  --knob-size: 46px;
+}
+
+/* ==========================================================================
+   INVERTED COLOR SCHEME
+   ========================================================================== */
+
+.wood-toggle--inverted {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.wood-toggle--inverted .wood-toggle__knob {
+  filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* ==========================================================================
+   EMBOSS EFFECT
+   ========================================================================== */
+
+.wood-toggle--embossed .wood-toggle__label {
+  text-shadow: 
+    1px 1px 0 rgba(0, 0, 0, 0.3),
+    -1px -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+.wood-toggle:focus-visible {
+  outline: 2px solid var(--wood-color-gold, #c9a227);
+  outline-offset: 2px;
+}
+
+.wood-toggle--checked:focus-visible {
+  outline-color: var(--wood-color-gold, #c9a227);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wood-toggle--physics .wood-toggle__knob {
+    transition: transform 0.2s ease;
+  }
+  
+  .wood-toggle__knob--moving {
+    animation: none;
+  }
+}
