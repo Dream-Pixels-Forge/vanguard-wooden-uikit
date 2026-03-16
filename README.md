@@ -1,9 +1,9 @@
-# @vanguard/wooden-ui-kit
+# @dream-pixels-forge/wooden-ui-kit
 
 > Procedurally-generated wood texture React components for unique, organic UIs
 
-[![npm version](https://img.shields.io/npm/v/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@vanguard/wooden-ui-kit)
-[![npm downloads](https://img.shields.io/npm/dm/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@vanguard/wooden-ui-kit)
+[![npm version](https://img.shields.io/npm/v/@dream-pixels-forge/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@dream-pixels-forge/wooden-ui-kit)
+[![npm downloads](https://img.shields.io/npm/dm/@dream-pixels-forge/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@dream-pixels-forge/wooden-ui-kit)
 [![license](https://img.shields.io/npm/l/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/blob/main/LICENSE)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@vanguard/wooden-ui-kit?style=flat-square)](https://bundlephobia.com/package/@vanguard/wooden-ui-kit)
 [![typescript](https://img.shields.io/badge/TypeScript-100%2525-3178C6?style=flat-square)](https://www.typescriptlang.org/)
