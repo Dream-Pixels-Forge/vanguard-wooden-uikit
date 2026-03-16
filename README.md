@@ -4,8 +4,8 @@
 
 [![npm version](https://img.shields.io/npm/v/@dream-pixels-forge/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@dream-pixels-forge/wooden-ui-kit)
 [![npm downloads](https://img.shields.io/npm/dm/@dream-pixels-forge/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@dream-pixels-forge/wooden-ui-kit)
-[![license](https://img.shields.io/npm/l/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/blob/main/LICENSE)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/@vanguard/wooden-ui-kit?style=flat-square)](https://bundlephobia.com/package/@vanguard/wooden-ui-kit)
+[![license](https://img.shields.io/npm/l/@dream-pixels-forge/wooden-ui-kit.svg?style=flat-square)](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/blob/main/LICENSE)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/@dream-pixels-forge/wooden-ui-kit?style=flat-square)](https://bundlephobia.com/package/@dream-pixels-forge/wooden-ui-kit)
 [![typescript](https://img.shields.io/badge/TypeScript-100%2525-3178C6?style=flat-square)](https://www.typescriptlang.org/)
 [![accessibility](https://img.shields.io/badge/WCAG-2.1%20AA-0078D3?style=flat-square)](https://www.w3.org/WAI/WCAG21/quickref/)
 
@@ -33,19 +33,19 @@
 ### npm
 
 ```bash
-npm install @vanguard/wooden-ui-kit
+npm install @dream-pixels-forge/wooden-ui-kit
 ```
 
 ### yarn
 
 ```bash
-yarn add @vanguard/wooden-ui-kit
+yarn add @dream-pixels-forge/wooden-ui-kit
 ```
 
 ### pnpm
 
 ```bash
-pnpm add @vanguard/wooden-ui-kit
+pnpm add @dream-pixels-forge/wooden-ui-kit
 ```
 
 ### Peer Dependencies
@@ -64,8 +64,8 @@ npm install react@^18.0.0 react-dom@^18.0.0
 
 ```tsx
 import React from 'react'
-import { WoodPanel, WoodButton, WoodCard } from '@vanguard/wooden-ui-kit'
-import '@vanguard/wooden-ui-kit/styles.css'
+import { WoodPanel, WoodButton, WoodCard } from '@dream-pixels-forge/wooden-ui-kit'
+import '@dream-pixels-forge/wooden-ui-kit/styles.css'
 
 function App() {
   return (
@@ -87,7 +87,7 @@ export default App
 ### With Theme Provider
 
 ```tsx
-import { ThemeProvider, WoodPanel, WoodButton } from '@vanguard/wooden-ui-kit'
+import { ThemeProvider, WoodPanel, WoodButton } from '@dream-pixels-forge/wooden-ui-kit'
 
 function App() {
   return (
@@ -107,8 +107,8 @@ function App() {
 
 ```tsx
 // Import only what you need
-import { WoodButton } from '@vanguard/wooden-ui-kit/components/WoodButton'
-import { useWoodTexture } from '@vanguard/wooden-ui-kit/hooks/useWoodTexture'
+import { WoodButton } from '@dream-pixels-forge/wooden-ui-kit/components/WoodButton'
+import { useWoodTexture } from '@dream-pixels-forge/wooden-ui-kit/hooks/useWoodTexture'
 ```
 
 ---
@@ -120,7 +120,7 @@ import { useWoodTexture } from '@vanguard/wooden-ui-kit/hooks/useWoodTexture'
 Foundational container component with authentic wood textures.
 
 ```tsx
-import { WoodPanel } from '@vanguard/wooden-ui-kit'
+import { WoodPanel } from '@dream-pixels-forge/wooden-ui-kit'
 
 <WoodPanel
   species="walnut"           // 'oak' | 'walnut' | 'cherry' | 'mahogany'
@@ -154,7 +154,7 @@ import { WoodPanel } from '@vanguard/wooden-ui-kit'
 Interactive button with tactile wood texture feedback.
 
 ```tsx
-import { WoodButton } from '@vanguard/wooden-ui-kit'
+import { WoodButton } from '@dream-pixels-forge/wooden-ui-kit'
 
 <WoodButton
   species="oak"
@@ -185,7 +185,7 @@ import { WoodButton } from '@vanguard/wooden-ui-kit'
 Versatile card with slot-based composition and elevation levels.
 
 ```tsx
-import { WoodCard } from '@vanguard/wooden-ui-kit'
+import { WoodCard } from '@dream-pixels-forge/wooden-ui-kit'
 
 <WoodCard
   species="cherry"
@@ -239,7 +239,7 @@ import { WoodCard } from '@vanguard/wooden-ui-kit'
 Responsive navigation bar with mobile menu support.
 
 ```tsx
-import { WoodNavigation } from '@vanguard/wooden-ui-kit'
+import { WoodNavigation } from '@dream-pixels-forge/wooden-ui-kit'
 
 const navItems = [
   { id: 'home', label: 'Home', href: '/', icon: <HomeIcon /> },
@@ -290,7 +290,7 @@ const navItems = [
 Interactive wood species preview and selector.
 
 ```tsx
-import { WoodSpeciesShowcase } from '@vanguard/wooden-ui-kit'
+import { WoodSpeciesShowcase } from '@dream-pixels-forge/wooden-ui-kit'
 
 // As a selector
 <WoodSpeciesShowcase
@@ -353,7 +353,7 @@ All components expose CSS custom properties for runtime customization:
 Programmatic theme control:
 
 ```tsx
-import { useWoodTheme } from '@vanguard/wooden-ui-kit'
+import { useWoodTheme } from '@dream-pixels-forge/wooden-ui-kit'
 
 function ThemeSwitcher() {
   const { species, finish, setSpecies, setFinish } = useWoodTheme()
@@ -404,7 +404,7 @@ import type {
   WoodCardProps,
   UseWoodTextureReturn,
   WoodThemeContext,
-} from '@vanguard/wooden-ui-kit'
+} from '@dream-pixels-forge/wooden-ui-kit'
 
 // Type-safe component usage
 const MyComponent: React.FC = () => {
@@ -466,7 +466,7 @@ npm run test:axe
 **Feature Detection:**
 
 ```typescript
-import { detectWoodSupport } from '@vanguard/wooden-ui-kit/utils'
+import { detectWoodSupport } from '@dream-pixels-forge/wooden-ui-kit/utils'
 
 const { hasSvgFilters, hasBackdropFilter, isSupported } = detectWoodSupport()
 
@@ -500,10 +500,10 @@ if (!isSupported) {
 
 ```tsx
 // ✅ Good: Tree-shakeable import
-import { WoodButton } from '@vanguard/wooden-ui-kit'
+import { WoodButton } from '@dream-pixels-forge/wooden-ui-kit'
 
 // ❌ Avoid: Importing entire library if not needed
-import * as WoodUI from '@vanguard/wooden-ui-kit'
+import * as WoodUI from '@dream-pixels-forge/wooden-ui-kit'
 ```
 
 ---
