@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@vanguard/wooden-ui-kit)
 [![npm downloads](https://img.shields.io/npm/dm/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://www.npmjs.com/package/@vanguard/wooden-ui-kit)
-[![license](https://img.shields.io/npm/l/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://github.com/vanguard/wooden-ui-kit/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@vanguard/wooden-ui-kit.svg?style=flat-square)](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/blob/main/LICENSE)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@vanguard/wooden-ui-kit?style=flat-square)](https://bundlephobia.com/package/@vanguard/wooden-ui-kit)
 [![typescript](https://img.shields.io/badge/TypeScript-100%2525-3178C6?style=flat-square)](https://www.typescriptlang.org/)
 [![accessibility](https://img.shields.io/badge/WCAG-2.1%20AA-0078D3?style=flat-square)](https://www.w3.org/WAI/WCAG21/quickref/)
@@ -520,7 +520,7 @@ import * as WoodUI from '@vanguard/wooden-ui-kit'
 
 ```bash
 # Clone repository
-git clone https://github.com/vanguard/wooden-ui-kit.git
+git clone https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit.git
 cd vanguard-wooden-ui-kit
 
 # Install dependencies
@@ -631,8 +631,8 @@ SOFTWARE.
 ## 📞 Support
 
 - **Documentation**: [https://vanguard.github.io/wooden-ui-kit](https://vanguard.github.io/wooden-ui-kit)
-- **GitHub Issues**: [Report a bug](https://github.com/vanguard/wooden-ui-kit/issues)
-- **Discussions**: [Community forum](https://github.com/vanguard/wooden-ui-kit/discussions)
+- **GitHub Issues**: [Report a bug](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/issues)
+- **Discussions**: [Community forum](https://github.com/Dream-Pixels-Forge/vanguard-wooden-ui-kit/discussions)
 - **Twitter**: [@VanguardUI](https://twitter.com/VanguardUI)
 
 ---
