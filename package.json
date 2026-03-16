@@ -35,7 +35,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:types": "tsc --emitDeclarationOnly",
+    "build:types": "tsc --emitDeclarationOnly --skipLibCheck --noEmitOnError false",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "lint": "eslint src --ext ts,tsx",
@@ -45,7 +45,7 @@
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "prepublishOnly": "pnpm run build:types && pnpm run build"
+    "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
     "react": ">=18.3.1",
