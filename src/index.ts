@@ -30,5 +30,8 @@ export type {
   TextEffect,
 } from './types'
 
+// Utilities
+export { cn } from './lib/utils'
+
 // Styles
 import './theme/tokens.css'

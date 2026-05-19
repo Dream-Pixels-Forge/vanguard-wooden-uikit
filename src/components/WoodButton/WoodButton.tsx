@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
-import { clsx } from 'clsx';
+import { cn } from '@/lib/utils';
 import { WoodButtonProps } from './WoodButton.types';
-import { sanitizeClassName } from '../../utils/security';
+import { sanitizeClassName } from '@/utils/security';
 
 /**
  * WoodButton Component
@@ -61,7 +61,7 @@ export const WoodButton = forwardRef<HTMLButtonElement, WoodButtonProps>(
     const safeClassName = sanitizeClassName(className);
 
     // Build CSS classes with sanitized input
-    const classes = clsx(
+    const classes = cn(
       'wood-button',
       `wood-${species}`,
       `variant-${variant}`,

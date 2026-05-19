@@ -557,3 +557,84 @@ html {
     --state-disabled-opacity: 0.7;
   }
 }
+/* ==========================================================================
+   SKEUOMORPHIC RECIPES (From Guide)
+   ========================================================================== */
+
+/* Recipe 1: The Carved Inner Panel (Recessed Slot) */
+.wood-carved {
+  position: relative;
+  border-radius: var(--radius-md);
+  background-color: rgba(42, 31, 26, 0.6);
+  box-shadow: 
+    inset 0 4px 6px rgba(0, 0, 0, 0.6),
+    0 1px 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(74, 40, 23, 0.4);
+}
+
+/* Recipe 2: The Raised Beveled Wooden Button */
+.wood-button-beveled {
+  position: relative;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-inverse);
+  background: linear-gradient(to bottom, #b8860b, #8b6914);
+  border-top: 2px solid rgba(255, 215, 0, 0.5);
+  border-left: 2px solid rgba(255, 215, 0, 0.3);
+  border-bottom: 4px solid #5c4a0f;
+  border-right: 4px solid #5c4a0f;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all var(--duration-fast) ease-in-out;
+}
+
+.wood-button-beveled:hover {
+  background: linear-gradient(to bottom, #daa520, #b8860b);
+}
+
+.wood-button-beveled:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Recipe 3: The Brass Rivet / Hinge Detail */
+.wood-rivet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ffd700, #b8860b, #8b6914);
+  border: 1px solid #5c4a0f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.wood-rivet::after {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Position variants for rivets */
+.wood-rivet--top-left { top: 8px; left: 8px; }
+.wood-rivet--top-right { top: 8px; right: 8px; }
+.wood-rivet--bottom-left { bottom: 8px; left: 8px; }
+.wood-rivet--bottom-right { bottom: 8px; right: 8px; }
+
+/* Gold accent glow */
+.wood-gold-glow {
+  box-shadow: 0 0 4px rgba(201, 169, 89, 0.3);
+}
+
+.wood-gold-glow-md {
+  box-shadow: 0 0 8px rgba(201, 169, 89, 0.5);
+}
+
+.wood-gold-glow-lg {
+  box-shadow: 0 0 16px rgba(201, 169, 89, 0.7);
+}
