@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "vanguard-wooden-ui-kit",
+  "description": "Procedurally-generated wood texture React components",
+  "registry": [
+    {
+      "name": "wood-button",
+      "type": "registry:ui",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["wood-panel"],
+      "files": [
+        {
+          "path": "ui/wood-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wood-panel",
+      "type": "registry:ui",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "ui/wood-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wood-card",
+      "type": "registry:ui",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["wood-panel"],
+      "files": [
+        {
+          "path": "ui/wood-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

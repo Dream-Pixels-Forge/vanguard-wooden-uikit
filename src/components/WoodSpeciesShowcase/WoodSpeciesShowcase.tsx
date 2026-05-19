@@ -21,7 +21,7 @@
  */
 
 import React, { forwardRef, useState } from 'react'
-import clsx from 'clsx'
+import { cn } from '@/lib/utils'
 import { WoodPanel } from '../WoodPanel'
 import { WoodCard } from '../WoodCard'
 import { woodSpecies } from '@/theme'
@@ -80,7 +80,7 @@ const SpeciesCard = forwardRef<HTMLDivElement, SpeciesCardProps>(function Specie
 
   return (
     <div
-      className={clsx('wood-species-showcase__card', {
+      className={cn('wood-species-showcase__card', {
         'wood-species-showcase__card--selected': selected,
         'wood-species-showcase__card--interactive': interactive,
       })}
@@ -95,7 +95,7 @@ const SpeciesCard = forwardRef<HTMLDivElement, SpeciesCardProps>(function Specie
         hoverable={interactive}
         clickable={interactive}
         selected={selected}
-        className={clsx('wood-species-showcase__card-inner', {
+        className={cn('wood-species-showcase__card-inner', {
           'wood-species-showcase__card--selected': selected,
           'wood-species-showcase__card--interactive': interactive,
         })}
@@ -282,7 +282,7 @@ export const WoodSpeciesShowcase = forwardRef<HTMLDivElement, WoodSpeciesShowcas
       : woodSpecies
 
     // Build class names
-    const classes = clsx(
+    const classes = cn(
       // Base class
       'wood-species-showcase',
 
@@ -323,7 +323,7 @@ export const WoodSpeciesShowcase = forwardRef<HTMLDivElement, WoodSpeciesShowcas
         {/* Content */}
         {children || (
           <div
-            className={clsx('wood-species-showcase__grid', {
+            className={cn('wood-species-showcase__grid', {
               'wood-species-showcase__grid--comparison': comparisonMode,
               'wood-species-showcase__grid--list': layout === 'list',
             })}
@@ -331,7 +331,7 @@ export const WoodSpeciesShowcase = forwardRef<HTMLDivElement, WoodSpeciesShowcas
             {speciesList.map((speciesConfig) => (
               <div
                 key={speciesConfig.id}
-                className={clsx('wood-species-showcase__item', {
+                className={cn('wood-species-showcase__item', {
                   'wood-species-showcase__item--comparison': comparisonMode,
                 })}
               >

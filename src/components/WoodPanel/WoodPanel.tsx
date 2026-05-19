@@ -18,10 +18,9 @@
  */
 
 import React, { forwardRef, CSSProperties, useMemo } from 'react'
-import clsx from 'clsx'
+import { cn } from '@/lib/utils'
 import type { WoodPanelProps } from './WoodPanel.types'
 import { useWoodTexture, useWoodTextureCSS } from '@/hooks'
-import { woodSpeciesMap } from '@/theme'
 
 /**
  * WoodPanel Component
@@ -130,7 +129,7 @@ export const WoodPanel = forwardRef<HTMLDivElement, WoodPanelProps>(
 
     // Build class names
     const classes = useMemo(() => {
-      return clsx(
+      return cn(
         // Base class
         'wood-panel',
         // Species modifier

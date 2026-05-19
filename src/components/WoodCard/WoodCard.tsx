@@ -19,7 +19,7 @@
  */
 
 import React, { forwardRef } from 'react'
-import clsx from 'clsx'
+import { cn } from '@/lib/utils'
 import { WoodPanel } from '../WoodPanel'
 import type { WoodCardProps, WoodCardSlotComponentProps } from './WoodCard.types'
 import type { WoodCardComponent } from './WoodCard.types'
@@ -46,7 +46,7 @@ const CardHeader = forwardRef<HTMLDivElement, WoodCardSlotComponentProps>(
     return (
       <div
         ref={ref}
-        className={clsx('wood-card__header', className)}
+        className={cn('wood-card__header', className)}
         {...props}
       >
         {children}
@@ -74,7 +74,7 @@ const CardContent = forwardRef<HTMLDivElement, WoodCardSlotComponentProps>(
     return (
       <div
         ref={ref}
-        className={clsx('wood-card__content', className)}
+        className={cn('wood-card__content', className)}
         {...props}
       >
         {children}
@@ -105,7 +105,7 @@ const CardFooter = forwardRef<HTMLDivElement, WoodCardSlotComponentProps>(
     return (
       <div
         ref={ref}
-        className={clsx('wood-card__footer', className)}
+        className={cn('wood-card__footer', className)}
         {...props}
       >
         {children}
@@ -135,7 +135,7 @@ const CardActions = forwardRef<HTMLDivElement, WoodCardSlotComponentProps>(
     return (
       <div
         ref={ref}
-        className={clsx('wood-card__actions', className)}
+        className={cn('wood-card__actions', className)}
         {...props}
       >
         {children}
@@ -164,7 +164,7 @@ const CardMedia = forwardRef<HTMLDivElement, WoodCardSlotComponentProps>(
     return (
       <div
         ref={ref}
-        className={clsx('wood-card__media', className)}
+        className={cn('wood-card__media', className)}
         {...props}
       >
         {children}
@@ -238,7 +238,7 @@ export const WoodCard = forwardRef<HTMLDivElement, WoodCardProps>(
     const isInteractive = isClickable || hoverable
 
     // Build class names
-    const classes = clsx(
+    const classes = cn(
       // Base class
       'wood-card',
 

@@ -9,7 +9,7 @@
  */
 
 import React, { forwardRef, useState, useCallback, useEffect, useRef } from 'react';
-import { clsx } from 'clsx';
+import { cn } from '@/lib/utils';
 import type { WoodToggleProps } from './WoodToggle.types';
 import { useWoodTextureCSS } from '../../hooks/useWoodTexture';
 import { sanitizeClassName } from '../../utils/security';
@@ -203,7 +203,7 @@ export const WoodToggle = forwardRef<HTMLButtonElement, WoodToggleProps>(
     const safeClassName = sanitizeClassName(className);
 
     // CSS classes
-    const classes = clsx(
+    const classes = cn(
       'wood-toggle',
       `wood-toggle--${size}`,
       `wood-toggle--${species}`,
@@ -283,7 +283,7 @@ export const WoodToggle = forwardRef<HTMLButtonElement, WoodToggleProps>(
 
         {/* Toggle knob with physics */}
         <div
-          className={clsx('wood-toggle__knob', {
+          className={cn('wood-toggle__knob', {
             'wood-toggle__knob--moving': animationPhase === 'moving',
           })}
           style={{

@@ -53,7 +53,7 @@
  */
 
 import React, { forwardRef, useState, useEffect, useCallback } from 'react'
-import clsx from 'clsx'
+import { cn } from '@/lib/utils'
 import type { WoodNavigationProps, NavItem } from './WoodNavigation.types'
 import { WoodPanel } from '../WoodPanel'
 
@@ -110,7 +110,7 @@ const NavItemComponent = forwardRef<
     <a
       ref={ref}
       href={href}
-      className={clsx('wood-nav__item', `wood-nav__item--${orientation}`, {
+      className={cn('wood-nav__item', `wood-nav__item--${orientation}`, {
         'wood-nav__item--active': active,
         'wood-nav__item--disabled': disabled,
         'wood-nav__item--has-children': hasChildren,
@@ -132,7 +132,7 @@ const NavItemComponent = forwardRef<
       )}
       {hasChildren && (
         <svg
-          className={clsx('wood-nav__chevron', {
+          className={cn('wood-nav__chevron', {
             'wood-nav__chevron--horizontal': orientation === 'horizontal',
             'wood-nav__chevron--vertical': orientation === 'vertical',
           })}
@@ -304,7 +304,7 @@ export const WoodNavigation = forwardRef<HTMLElement, WoodNavigationProps>(
       [mobileBreakpoint, onNavigate, onItemClick, onMobileMenuToggle]
     )
 
-    const classes = clsx(
+    const classes = cn(
       'wood-nav',
       `wood-nav--${orientation}`,
       `wood-nav--${variant}`,
@@ -328,7 +328,7 @@ export const WoodNavigation = forwardRef<HTMLElement, WoodNavigationProps>(
       return navItems.map((item) => (
         <li
           key={item.id}
-          className={clsx('wood-nav__menu-item', {
+          className={cn('wood-nav__menu-item', {
             'wood-nav__menu-item--has-children': item.children && item.children.length > 0,
           })}
           role="none"
@@ -341,7 +341,7 @@ export const WoodNavigation = forwardRef<HTMLElement, WoodNavigationProps>(
           />
           {item.children && item.children.length > 0 && (
             <ul
-              className={clsx('wood-nav__submenu', {
+              className={cn('wood-nav__submenu', {
                 'wood-nav__submenu--horizontal': orientation === 'horizontal',
                 'wood-nav__submenu--vertical': orientation === 'vertical',
               })}
@@ -391,7 +391,7 @@ export const WoodNavigation = forwardRef<HTMLElement, WoodNavigationProps>(
 
           {/* Desktop Navigation */}
           <ul
-            className={clsx(
+            className={cn(
               'wood-nav__menu',
               'wood-nav__menu--desktop',
               `wood-nav__menu--${orientation}`
@@ -432,7 +432,7 @@ export const WoodNavigation = forwardRef<HTMLElement, WoodNavigationProps>(
         {withMobileMenu && (
           <div
             id="mobile-menu"
-            className={clsx('wood-nav__menu-container', 'wood-nav__menu-container--mobile', {
+            className={cn('wood-nav__menu-container', 'wood-nav__menu-container--mobile', {
               'wood-nav__menu-container--mobile-open': isMobileMenuOpen,
             })}
             role="menu"
